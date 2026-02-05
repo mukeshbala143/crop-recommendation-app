@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <div class="result-icon">✅</div>
+        <h1>Recommended Crop</h1>
+        <h2>{{ crop }}</h2>
+        <a href="/" class="back-btn">⬅ Try Again</a>
+    </div>
+
+    <script>
+        // Add hover effect when clicking outside the card
+        document.body.addEventListener('click', function(e) {
+            if (!e.target.closest('.card')) {
+                document.body.classList.add('hover-active');
+                setTimeout(() => {
+                    document.body.classList.remove('hover-active');
+                }, 800);
+            }
+        });
+
+        // Add celebration animation
+        function createConfetti() {
+            const colors = ['#90ee90', '#98fb98', '#4a7c2c', '#2d5016', '#8fbc8f'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = '10px';
+                    confetti.style.height = '10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = '50%';
+                    confetti.style.pointerEvents = 'none';
+                    confetti.style.zIndex = '1000';
+                    confetti.style.opacity = '0.8';
+                    document.body.appendChild(confetti);
+
+                    const duration = 3000 + Math.random() * 2000;
+                    const xMovement = (Math.random() - 0.5) * 200;
+                    
+                    confetti.animate([
+                        { transform: 'translateY(0) translateX(0) rotate(0deg)', opacity: 0.8 },
+                        { transform: `translateY(${window.innerHeight + 10}px) translateX(${xMovement}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                    });
+
+                    setTimeout(() => confetti.remove(), duration);
+                }, i * 30);
+            }
+        }
+
+        // Trigger confetti on page load
+        window.addEventListener('load', createConfetti);
+    </script>
+</body>
+</html>
